@@ -10,6 +10,12 @@ import ru.academits.alekseev.phonebookhibernate.security.entity.ApplicationUser;
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
+@Table(
+        name = "contacts",
+        uniqueConstraints = {
+                @UniqueConstraint(columnNames = {"phone", "user_id"})
+        }
+)
 public class Contact {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -21,7 +27,7 @@ public class Contact {
     @Column(nullable = false, length = 100)
     private String name;
 
-    @Column(nullable = false, length = 100, unique = true)
+    @Column(nullable = false, length = 100)
     private String phone;
 
     @ManyToOne(fetch = FetchType.LAZY)

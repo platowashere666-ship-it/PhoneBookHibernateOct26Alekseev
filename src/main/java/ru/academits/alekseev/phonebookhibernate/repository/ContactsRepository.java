@@ -1,6 +1,7 @@
 package ru.academits.alekseev.phonebookhibernate.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 import ru.academits.alekseev.phonebookhibernate.entity.Contact;
 import ru.academits.alekseev.phonebookhibernate.security.entity.ApplicationUser;
 
@@ -23,4 +24,7 @@ public interface ContactsRepository extends JpaRepository<Contact, Integer> {
     Optional<Contact> findByIdAndUser(Integer id, ApplicationUser user);
 
     boolean existsByPhoneAndUser(String phone, ApplicationUser user);
+
+    @Query(value = "SELECT * FROM contacts ORDER BY random() LIMIT 1", nativeQuery = true)
+    Optional<Contact> findRandomContact();
 }

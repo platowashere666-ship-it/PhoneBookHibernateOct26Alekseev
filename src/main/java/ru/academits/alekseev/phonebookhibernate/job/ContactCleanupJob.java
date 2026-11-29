@@ -14,7 +14,8 @@ public class ContactCleanupJob {
         this.contactsService = contactsService;
     }
 
-    @Scheduled(fixedRate = 10000)
+    // @Scheduled(fixedRate = 10000)
+    // job пока что отключен
     public void cleanup() {
         contactsService.deleteRandomContact();
     }

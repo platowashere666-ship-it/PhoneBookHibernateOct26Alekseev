@@ -14,7 +14,6 @@ import ru.academits.alekseev.phonebookhibernate.security.repository.UserReposito
 
 import java.util.List;
 import java.util.Objects;
-import java.util.Random;
 
 @Slf4j
 @Service
@@ -22,7 +21,6 @@ public class ContactsServiceImpl implements ContactsService {
     private final ContactsRepository contactsRepository;
     private final ContactsConverter contactsConverter;
     private final UserRepository userRepository;
-    private static final Random random = new Random();
 
     public ContactsServiceImpl(ContactsRepository contactsRepository, ContactsConverter contactsConverter, UserRepository userRepository) {
         this.contactsRepository = contactsRepository;
@@ -73,6 +71,7 @@ public class ContactsServiceImpl implements ContactsService {
 
         ApplicationUser currentUser = getCurrentUser();
         Contact contact = contactsConverter.convertToModel(contactDto);
+        contact.setId(null);
         contact.setUser(currentUser);
 
         contactsRepository.saveAndFlush(contact);
@@ -121,17 +120,14 @@ public class ContactsServiceImpl implements ContactsService {
 
     @Override
     public void deleteRandomContact() {
-        List<Contact> contacts = contactsRepository.findAll();
-
-        if (contacts.isEmpty()) {
-            log.info("No contacts found");
-            return;
-        }
-
-        Contact randomContact = contacts.get(random.nextInt(contacts.size()));
-        contactsRepository.deleteById(randomContact.getId());
-
-        log.info("deleteContact({})", randomContact);
+        contactsRepository.findRandomContact()
+                .ifPresentOrElse(
+                        contact -> {
+                            contactsRepository.deleteById(contact.getId());
+                            log.info("deleteRandomContact({})", contact);
+                        },
+                        () -> log.info("No contacts found")
+                );
     }
 
     private BaseResponse validateContact(ContactDto contact, Integer excludeId) {

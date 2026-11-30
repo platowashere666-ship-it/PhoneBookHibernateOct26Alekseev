@@ -3,11 +3,13 @@ package ru.academits.alekseev.phonebookhibernate.controller;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import ru.academits.alekseev.phonebookhibernate.dto.RegistrationRequest;
 import ru.academits.alekseev.phonebookhibernate.security.service.RegistrationService;
 
 @RestController
+@RequestMapping("/api/registration")
 public class RegistrationController {
     private final RegistrationService registrationService;
 

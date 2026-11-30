@@ -8,7 +8,7 @@ import ru.academits.alekseev.phonebookhibernate.service.ContactsService;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/contact")
+@RequestMapping("/api/contacts")
 public class ContactsController {
     private final ContactsService contactsService;
 

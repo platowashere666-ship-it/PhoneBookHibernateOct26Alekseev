@@ -2,6 +2,7 @@ package ru.academits.alekseev.phonebookhibernate.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import ru.academits.alekseev.phonebookhibernate.entity.Contact;
 import ru.academits.alekseev.phonebookhibernate.security.entity.ApplicationUser;
 
@@ -9,15 +10,19 @@ import java.util.List;
 import java.util.Optional;
 
 public interface ContactsRepository extends JpaRepository<Contact, Integer> {
-    List<Contact> findBySurnameContainingOrNameContainingOrPhoneContainingIgnoreCase(String surname, String name, String phone);
-
     List<Contact> findByUser(ApplicationUser user);
 
-    List<Contact> findByUserAndSurnameContainingOrUserAndNameContainingOrUserAndPhoneContainingIgnoreCase(
-            ApplicationUser user1, String surname,
-            ApplicationUser user2, String name,
-            ApplicationUser user3, String phone
-    );
+    @Query("""
+            SELECT c FROM Contact c
+            WHERE c.user = :user
+              AND (
+                   LOWER(c.surname) LIKE LOWER(CONCAT('%', :term, '%'))
+                OR LOWER(c.name)    LIKE LOWER(CONCAT('%', :term, '%'))
+                OR LOWER(c.phone)   LIKE LOWER(CONCAT('%', :term, '%'))
+              )
+            """)
+    List<Contact> findByUserAndTerm(@Param("user") ApplicationUser user,
+                                      @Param("term") String term);
 
     boolean existsByIdAndUser(Integer id, ApplicationUser user);
 

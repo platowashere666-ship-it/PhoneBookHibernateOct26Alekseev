@@ -1,13 +1,13 @@
 CREATE TABLE users
 (
-    id BIGSERIAL PRIMARY KEY,
+    id       BIGSERIAL PRIMARY KEY,
     username VARCHAR(100) NOT NULL UNIQUE,
     password VARCHAR(100) NOT NULL
 );
 
 CREATE TABLE roles
 (
-    id BIGSERIAL PRIMARY KEY,
+    id        BIGSERIAL PRIMARY KEY,
     role_name VARCHAR(100) NOT NULL UNIQUE
 );
 
@@ -20,8 +20,11 @@ CREATE TABLE user_roles
     CONSTRAINT fk_user_roles_role FOREIGN KEY (role_id) REFERENCES roles (id)
 );
 
-ALTER TABLE contact ADD COLUMN user_id BIGINT;
+DELETE
+FROM contact;
 
-ALTER TABLE contact ALTER COLUMN user_id SET NOT NULL;
+ALTER TABLE contact
+    ADD COLUMN user_id BIGINT NOT NULL,
+    ADD CONSTRAINT fk_contact_user FOREIGN KEY (user_id) REFERENCES users (id);
 
-ALTER TABLE contact ADD CONSTRAINT fk_contact_user FOREIGN KEY (user_id) REFERENCES users (id);
+CREATE INDEX idx_contact_user_id ON contact (user_id);

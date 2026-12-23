@@ -4,6 +4,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import ru.academits.alekseev.phonebookhibernate.converter.ContactsConverter;
 import ru.academits.alekseev.phonebookhibernate.entity.Contact;
 import ru.academits.alekseev.phonebookhibernate.repository.ContactsRepository;
@@ -53,12 +54,11 @@ public class ContactsServiceImpl implements ContactsService {
         }
 
         return contactsConverter.convertToDto(
-                contactsRepository.findByUserAndSurnameContainingOrUserAndNameContainingOrUserAndPhoneContainingIgnoreCase(
-                        currentUser, term, currentUser, term, currentUser, term
-                )
+                contactsRepository.findByUserAndTerm(currentUser, term)
         );
     }
 
+    @Transactional
     @Override
     public BaseResponse createContact(ContactDto contactDto) {
         BaseResponse validationResult = validateContact(contactDto, null);
@@ -80,6 +80,7 @@ public class ContactsServiceImpl implements ContactsService {
         return BaseResponse.success();
     }
 
+    @Transactional
     @Override
     public BaseResponse editContact(ContactDto contactDto) {
         BaseResponse validationResult = validateContact(contactDto, contactDto.getId());
@@ -104,6 +105,7 @@ public class ContactsServiceImpl implements ContactsService {
         return BaseResponse.success();
     }
 
+    @Transactional
     @Override
     public BaseResponse deleteContact(int id) {
         ApplicationUser currentUser = getCurrentUser();
@@ -118,6 +120,7 @@ public class ContactsServiceImpl implements ContactsService {
         return BaseResponse.success();
     }
 
+    @Transactional
     @Override
     public void deleteRandomContact() {
         contactsRepository.findRandomContact()
@@ -150,6 +153,7 @@ public class ContactsServiceImpl implements ContactsService {
         return validatePhone(contact.getPhone(), excludeId);
     }
 
+    @Transactional
     private BaseResponse validatePhone(String phone, Integer excludeId) {
         ApplicationUser currentUser = getCurrentUser();
 

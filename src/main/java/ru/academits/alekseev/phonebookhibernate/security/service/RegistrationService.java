@@ -3,6 +3,7 @@ package ru.academits.alekseev.phonebookhibernate.security.service;
 import jakarta.transaction.Transactional;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import ru.academits.alekseev.phonebookhibernate.security.constant.Roles;
 import ru.academits.alekseev.phonebookhibernate.security.entity.ApplicationUser;
 import ru.academits.alekseev.phonebookhibernate.security.entity.Role;
 import ru.academits.alekseev.phonebookhibernate.security.repository.RoleRepository;
@@ -22,14 +23,30 @@ public class RegistrationService {
 
     @Transactional
     public void register(String username, String password) {
+        if (username == null || username.isBlank()) {
+            throw new IllegalArgumentException("Username is empty");
+        }
+
+        if (password == null || password.isBlank()) {
+            throw new IllegalArgumentException("Password is empty");
+        }
+
+        if (username.length() > 100) {
+            throw new IllegalArgumentException("Username is too long");
+        }
+
+        if (password.length() > 100) {
+            throw new IllegalArgumentException("Password is too long");
+        }
+
         if (userRepository.findByUsername(username).isPresent()) {
             throw new IllegalArgumentException("Username is already in use");
         }
 
-        Role userRole = roleRepository.findByName("ROLE_USER")
+        Role userRole = roleRepository.findByName(Roles.USER)
                 .orElseGet(() -> {
                     Role role = new Role();
-                    role.setName("ROLE_USER");
+                    role.setName(Roles.USER);
                     return roleRepository.save(role);
                 });
 

@@ -153,7 +153,6 @@ public class ContactsServiceImpl implements ContactsService {
         return validatePhone(contact.getPhone(), excludeId);
     }
 
-    @Transactional
     private BaseResponse validatePhone(String phone, Integer excludeId) {
         ApplicationUser currentUser = getCurrentUser();
 

@@ -1,8 +1,8 @@
 package ru.academits.alekseev.phonebookhibernate.security.service;
 
-import jakarta.transaction.Transactional;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import ru.academits.alekseev.phonebookhibernate.security.constant.Roles;
 import ru.academits.alekseev.phonebookhibernate.security.entity.ApplicationUser;
 import ru.academits.alekseev.phonebookhibernate.security.entity.Role;
